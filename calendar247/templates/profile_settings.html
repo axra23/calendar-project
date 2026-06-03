@@ -1,0 +1,61 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Profile Settings</title>
+    <link rel="stylesheet" href="{% static 'calendar247/css/style.css' %}?v=109">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body class="{% if request.session.theme == 'dark' %}dark-mode{% endif %}">
+
+<div class="create-event-background">
+    <div class="create-event-card">
+
+        <h1>Profile Settings</h1>
+
+        {% if messages %}
+            {% for message in messages %}
+                <p class="share-success">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+
+            <label>First Name</label>
+            <input type="text" name="first_name" value="{{ user.first_name }}">
+
+            <label>Last Name</label>
+            <input type="text" name="last_name" value="{{ user.last_name }}">
+
+            <label>Email Address</label>
+            <input type="email" name="email" value="{{ user.email }}">
+
+            <label>Appearance Theme</label>
+
+            <div class="theme-buttons">
+
+                <a href="{% url 'change_theme' 'light' %}"
+                class="theme-btn">
+                    Light Mode
+                </a>
+
+                <a href="{% url 'change_theme' 'dark' %}"
+                class="theme-btn">
+                    Dark Mode
+                </a>
+
+            </div>
+
+            <div class="form-buttons">
+                <a href="{% url 'event_list' %}" class="cancel-btn">Cancel</a>
+                <button type="submit" class="submit-btn">Save Changes</button>
+            </div>
+        </form>
+
+    </div>
+</div>
+
+</body>
+</html>

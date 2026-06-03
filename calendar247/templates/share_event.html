@@ -1,0 +1,96 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Share Event</title>
+    <link rel="stylesheet" href="{% static 'calendar247/css/style.css' %}?v=109">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body class="{% if request.session.theme == 'dark' %}dark-mode{% endif %}">
+
+<div class="share-background">
+
+    <div class="share-card">
+
+        <h1>Share Event</h1>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <label>Event</label>
+            <input type="text" value="{{ event.title }}" readonly>
+
+            <label>Recipient Username</label>
+
+            {% if form.username.errors %}
+                <div class="form-error">
+                    {{ form.username.errors.0 }}
+                </div>
+            {% endif %}
+
+            {{ form.username }}
+
+            <label>Permission</label>
+            {{ form.permission }}
+
+            <div class="permission-help">
+                <p><strong>View</strong> → user can only see the event</p>
+                <p><strong>Edit</strong> → user can modify the event</p>
+            </div>
+
+            <div class="share-buttons">
+                <a href="{% url 'event_list' %}" class="cancel-share-btn">
+                    Cancel
+                </a>
+
+                <button type="submit" class="submit-share-btn">
+                    Share Event
+                </button>
+            </div>
+        </form>
+
+    </div>
+
+    <div class="share-preview-card">
+
+        <h2>{{ event.title }}</h2>
+
+        <div class="preview-info">
+            <p><strong>Timezone:</strong> {{ event.timezone }}</p>
+            <p><strong>Owned by:</strong> {{ event.owner.username }}</p>
+            <p><strong>Start:</strong> {{ event.start_time }}</p>
+            <p><strong>End:</strong> {{ event.end_time }}</p>
+        </div>
+
+    </div>
+
+</div>
+
+{% if messages %}
+    <div id="toast-message" class="toast-message">
+
+        {% for message in messages %}
+            {{ message }}
+        {% endfor %}
+
+    </div>
+
+    <script>
+        setTimeout(() => {
+            const toast = document.getElementById("toast-message");
+
+            if (toast) {
+                toast.style.opacity = "0";
+
+                setTimeout(() => {
+                    window.location.href = "{% url 'event_list' %}";
+                }, 500);
+            }
+
+        }, 1000);
+    </script>
+{% endif %}
+
+</body>
+</html>

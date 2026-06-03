@@ -1,0 +1,55 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>24/7 Calendar Login</title>
+    <link rel="stylesheet" href="{% static 'calendar247/css/style.css' %}?v=109">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+    <header class="top-bar">
+        <img src="{% static 'calendar247/images/logo.png' %}" alt="24/7 Logo" class="logo">
+    </header>
+
+    <main class="login-page">
+        <h1>Always Available</h1>
+
+        <section class="login-card">
+            <h2>Login</h2>
+            <p class="subtitle">Sign in to access your calendar</p>
+
+            {% if messages %}
+                {% for message in messages %}
+                    <p class="form-error">{{ message }}</p>
+                {% endfor %}
+            {% endif %}
+                        
+            <form method="post">
+                {% csrf_token %}
+
+                <label>Username</label>
+                <input type="text" name="username" required>
+
+                <label>Password</label>
+                <input type="password" name="password" required>
+
+                <a href="{% url 'forgot_password' %}" class="forgot-link">Forgot Password? </a>
+
+                <button type="submit">Login</button>
+            </form>
+
+            <p class="signup-text">
+                Don’t have an account?
+                <a href="{% url 'signup' %}">Create an Account</a>
+            </p>
+        </section>
+
+        <p class="terms">
+            By continuing, you agree to our Terms of Service and Privacy Policy
+        </p>
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,69 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Delete Event</title>
+
+    <link rel="stylesheet" href="{% static 'calendar247/css/style.css' %}?v=109">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body class="{% if request.session.theme == 'dark' %}dark-mode{% endif %}">
+
+<div class="delete-page">
+
+    <div class="delete-card">
+
+            <h1>Delete Event</h1>
+
+            <p class="delete-message">
+                Are you sure you want to permanently delete
+                <strong>"{{ event.title }}"</strong>?
+            </p>
+
+            <p class="delete-warning">
+                This action cannot be undone.
+            </p>
+
+            <form method="post">
+                {% csrf_token %}
+
+                <div class="delete-actions">
+
+        <button type="submit"
+                name="delete_type"
+                value="single"
+                class="delete-confirm-btn">
+
+            Delete This Event
+
+        </button>
+
+        {% if event.recurrence_type != "none" %}
+
+            <button type="submit"
+                    name="delete_type"
+                    value="series"
+                    class="delete-series-btn">
+
+                Delete Entire Series
+
+            </button>
+
+        {% endif %}
+
+        <a href="{% url 'event_list' %}" class="cancel-btn">
+            Cancel
+        </a>
+
+    </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

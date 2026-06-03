@@ -1,0 +1,137 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Event</title>
+    <link rel="stylesheet" href="{% static 'calendar247/css/style.css' %}?v=109">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body class="{% if request.session.theme == 'dark' %}dark-mode{% endif %}">
+
+<div class="create-event-background">
+
+    <div class="create-event-card">
+        <h1>Edit Event</h1>
+
+        {% if form.non_field_errors %}
+            <div class="form-error">
+                {% for error in form.non_field_errors %}
+                    <p>{{ error }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+
+            <label>Title</label>
+            {{ form.title }}
+
+            <label>Description</label>
+            {{ form.description }}
+
+            <label>Start Date and Time</label>
+            {{ form.start_time }}
+
+            <label>End Date and Time</label>
+            {{ form.end_time }}
+
+            <label>Location</label>
+            {{ form.location }}
+
+            <label>Timezone</label>
+            {{ form.timezone }}
+
+            <label>Category</label>
+            {{ form.event_category }}
+
+            <a href="{% url 'create_category' %}" class="small-category-link">
+                Create New Category
+            </a>
+
+            <label>Recurring Event</label>
+            {{ form.recurrence_type }}
+
+            {% if event.is_recurring %}
+
+                <div class="form-group">
+
+                    <label>Update Options</label>
+
+                    <select name="update_scope">
+
+                        <option value="single">
+                            This event only
+                        </option>
+
+                        <option value="series">
+                            All events in this series
+                        </option>
+
+                    </select>
+
+                </div>
+
+            {% endif %}
+
+            <div id="repeat-options" style="display: none;">
+                <label>Repeat how many times</label>
+                {{ form.repeat_count }}
+
+                <label>Repeat until</label>
+                {{ form.repeat_until }}
+            </div>
+
+            <label>Reminder Notification</label>
+            {{ form.reminder_option }}
+
+            <div id="custom-reminder-wrapper" style="display: none;">
+                <label>Custom reminder value</label>
+                {{ form.custom_reminder_value }}
+
+                <label>Custom reminder unit</label>
+                {{ form.custom_reminder_unit }}
+            </div>
+
+            <div class="form-buttons">
+                <a href="{% url 'event_list' %}" class="cancel-btn">Cancel</a>
+                <button type="submit" class="submit-btn">Update Event</button>
+            </div>
+        </form>
+    </div>
+
+</div>
+
+<script>
+    const recurrenceSelect = document.getElementById("id_recurrence_type");
+    const repeatOptions = document.getElementById("repeat-options");
+
+    function toggleRepeatOptions() {
+        if (recurrenceSelect.value === "none") {
+            repeatOptions.style.display = "none";
+        } else {
+            repeatOptions.style.display = "block";
+        }
+    }
+
+    recurrenceSelect.addEventListener("change", toggleRepeatOptions);
+    toggleRepeatOptions();
+
+    const reminderSelect = document.getElementById("id_reminder_option");
+    const customReminderWrapper = document.getElementById("custom-reminder-wrapper");
+
+    function toggleCustomReminder() {
+        if (reminderSelect.value === "custom") {
+            customReminderWrapper.style.display = "block";
+        } else {
+            customReminderWrapper.style.display = "none";
+        }
+    }
+
+    reminderSelect.addEventListener("change", toggleCustomReminder);
+    toggleCustomReminder();
+</script>
+
+</body>
+</html>

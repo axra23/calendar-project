@@ -1,0 +1,56 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Reminder</title>
+    <link rel="stylesheet" href="{% static 'calendar247/css/style.css' %}?v=109">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body class="{% if request.session.theme == 'dark' %}dark-mode{% endif %}">
+
+<div class="create-event-background">
+
+    <div class="create-event-card">
+
+        <h1>Create Reminder</h1>
+
+        <form method="post">
+            {% csrf_token %}
+
+            {% if form.errors %}
+                <div class="form-error">
+                    {{ form.errors }}
+                </div>
+            {% endif %}
+
+            <label for="{{ form.event.id_for_label }}">Event</label>
+            {{ form.event }}
+
+            <label for="{{ form.reminder_time.id_for_label }}">Reminder Date and Time</label>
+            {{ form.reminder_time }}
+
+            <label for="{{ form.message.id_for_label }}">Message</label>
+            {{ form.message }}
+
+            <div class="form-buttons">
+
+                <a href="{% url 'reminder_list' %}" class="cancel-btn">
+                    Cancel
+                </a>
+
+                <button type="submit" class="submit-btn">
+                    Save Reminder
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

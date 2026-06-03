@@ -1,0 +1,117 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Analytics Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'calendar247/css/style.css' %}?v=109">
+</head>
+
+<body class="{% if request.session.theme == 'dark' %}dark-mode{% endif %}">
+
+<div class="analytics-page">
+
+    <div class="analytics-header">
+
+        <h1>Analytics Dashboard</h1>
+
+        <a href="{% url 'event_list' %}" class="today-btn">
+            Back to Calendar
+        </a>
+
+    </div>
+
+    <div class="analytics-grid">
+
+        <div class="analytics-card">
+            <h3>Total Events</h3>
+            <p>{{ total_events }}</p>
+        </div>
+
+        <div class="analytics-card">
+            <h3>This Week</h3>
+            <p>{{ events_this_week }}</p>
+        </div>
+
+        <div class="analytics-card">
+            <h3>This Month</h3>
+            <p>{{ events_this_month }}</p>
+        </div>
+
+        <div class="analytics-card">
+            <h3>Due Soon</h3>
+            <p>{{ due_soon_count }}</p>
+        </div>
+
+        <div class="analytics-card wide-card">
+            <h3>Busiest Category</h3>
+            <p>{{ busiest_category }}</p>
+        </div>
+
+        <div class="analytics-card">
+            <h3>Upcoming Events</h3>
+            <p>{{ upcoming_events }}</p>
+        </div>
+
+        <div class="analytics-card">
+            <h3>Past Events</h3>
+            <p>{{ past_events }}</p>
+        </div>
+
+        <div class="analytics-card">
+            <h3>Busiest Day</h3>
+            <p class="analytics-text">{{ busiest_day }}</p>
+        </div>
+
+        <div class="analytics-card">
+            <h3>Most Used Timezone</h3>
+            <p class="analytics-text">{{ most_used_timezone }}</p>
+        </div>
+
+    </div>
+
+    <div class="category-analytics">
+
+        <h2>Category Breakdown</h2>
+
+        {% if category_counts %}
+
+            {% for category, count in category_counts.items %}
+
+                <div class="category-row">
+
+                    <span>{{ category }}</span>
+
+                    <div class="category-bar-wrapper">
+                        <div class="category-bar" data-width="{{ count }}0"></div>
+                    </div>
+
+                    <strong>{{ count }}</strong>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p>No event categories available.</p>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+<script>
+document.querySelectorAll(".category-bar").forEach(bar => {
+    const width = bar.dataset.width;
+
+    if (width) {
+        bar.style.width = `${width}%`;
+    }
+});
+</script>
+
+</body>
+</html>

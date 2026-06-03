@@ -1,0 +1,2700 @@
+/* Main */ 
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f5f2f7;
+    color: black;
+}
+
+/* login page */ 
+
+.top-bar {
+    height: 100px;
+    background: #d6b8de;
+    display: flex;
+    align-items: center;
+    padding-left: 25px;
+}
+
+.logo {
+    width: 140px;
+    height: auto;
+}
+
+.login-page {
+    text-align: center;
+    padding-top: 40px;
+}
+
+.login-page h1 {
+    font-size: 36px;
+    font-weight: 400;
+    margin-bottom: 50px;
+}
+
+.login-card {
+    width: 320px;
+    margin: 0 auto;
+    border: 1px solid black;
+    border-radius: 25px;
+    padding: 25px 35px;
+    text-align: left;
+}
+
+.login-card h2 {
+    text-align: center;
+    font-size: 34px;
+    margin: 0 0 20px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #666;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.login-card label {
+    display: block;
+    margin-top: 15px;
+    font-size: 13px;
+}
+
+.login-card input {
+    width: 100%;
+    padding: 9px;
+    border: 1px solid #777;
+    border-radius: 20px;
+    margin-top: 8px;
+    box-sizing: border-box;
+}
+
+.forgot-link {
+    display: block;
+    text-align: right;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.login-card button {
+    display: block;
+    margin: 20px auto 10px;
+    padding: 8px 35px;
+    border-radius: 20px;
+    border: 1px solid black;
+    background: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.signup-text { 
+    text-align: center;
+    font-size: 13px;
+}
+
+.terms {
+    margin-top: 20px;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+/* Create Account page */ 
+
+.signup-page {
+    text-align: center;
+    padding-top: 60px;
+}
+
+.signup-page h1 {
+    font-size: 38px;
+    font-weight: 400;
+    margin-bottom: 5px;
+}
+
+.page-subtitle {
+    color: #666;
+    margin-bottom: 55px;
+}
+
+.signup-card {
+    width: 360px;
+    margin: 0 auto;
+    border: 1px solid black;
+    border-radius: 25px;
+    padding: 25px 35px;
+    text-align: left;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+}
+
+.signup-card h2 {
+    text-align: center;
+    font-size: 24px;
+    margin-top: 0;
+    margin-bottom: 25px;
+}
+
+.signup-card label {
+    display: block;
+    margin-top: 15px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.signup-card input {
+    width: 100%;
+    padding: 9px;
+    border: 1px solid #777;
+    border-radius: 20px;
+    margin-top: 8px;
+    box-sizing: border-box;
+}
+
+.signup-card button {
+    display: block;
+    margin: 25px auto 20px;
+    padding: 8px 22px;
+    border-radius: 20px;
+    border: 1px solid black;
+    background: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.auth-logo {
+    width: 200px;
+    margin-bottom: 20px;
+}
+
+/* Calendar Dashboard */ 
+
+.dashboard {
+    background: #f7f4f9;
+    min-height: 100vh;
+}
+
+.dashboard-header {
+    background: #d6b8de;
+    padding: 18px 35px 18px 20px;
+    display: grid;
+    grid-template-columns:
+        160px
+        auto
+        auto
+        auto
+        auto;
+    align-items: center;
+    column-gap: 25px;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-left: auto;
+}
+
+.user-area h1 {
+    font-size: 36px;
+    margin: 0;
+}
+
+.logout-btn {
+    margin-top: 5px;
+    padding: 6px 30px;
+    border: none;
+    background: white;
+    cursor: pointer;
+}
+
+/* Mini Calendar  */
+
+.mini-calendar-sidebar {
+    width: 84%;
+    min-width: 230px;
+    background: rgba(255,255,255,0.45);
+    border-radius: 24px;
+    padding: 18px;
+    height: fit-content;
+    max-width: 360px;
+    overflow: visible;
+    position: relative;
+    z-index: 1;
+}
+
+.mini-calendar-header {
+    text-align: center;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.mini-calendar-header h3 {
+    font-size: 18px;
+    color: #2f1f46;
+}
+
+.mini-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    margin-bottom: 10px;
+    font-weight: 700;
+    color: #4d3667;
+}
+
+.mini-calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.mini-calendar-day {
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    text-decoration: none;
+    color: #2f1f46;
+    background: rgba(255,255,255,0.6);
+    font-weight: 600;
+    transition: 0.2s;
+    font-size: 14px;
+    min-width: 0;
+    aspect-ratio: 1 / 1;
+}
+
+.mini-calendar-day:hover {
+    background: #d9b7e8;
+}
+
+.mini-today {
+    background: #b57edc;
+    color: white;
+}
+
+.mini-event-dots {
+    display: flex;
+    justify-content: center;
+    gap: 3px;
+    min-height: 8px;
+}
+
+.mini-event-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    display: inline-block;
+
+}
+
+.mini-selected-day {
+    border: 2px solid #7c4ca5;
+}
+
+.mini-arrow {
+    text-decoration: none;
+    font-size: 22px;
+    font-weight: 700;
+    color: #2f1f46;
+    padding: 4px 10px;
+    border-radius: 10px;
+    transition: 0.2s;
+}
+
+.mini-arrow:hover {
+    background: rgba(181,126,220,0.2);
+}
+
+.dark-mode .mini-arrow {
+    color: white;
+}
+
+.dark-mode .mini-calendar-sidebar {
+    background: #1f1f1f;
+}
+
+.dark-mode .mini-calendar-header h3,
+.dark-mode .mini-weekdays,
+.dark-mode .mini-calendar-day {
+    color: white;
+}
+
+.dark-mode .mini-calendar-day {
+    background: #2b2b2b;
+}
+
+.dark-mode .mini-calendar-day:hover {
+    background: #74469c;
+}
+
+ /*  Notifiaction badge */
+
+.notification-badge {
+    background: #f4d7ff;
+    border-radius: 30px;
+    padding: 10px 16px;
+    font-weight: 600;
+    margin-left: 15px;
+}
+
+.notification-badge a {
+    text-decoration: none;
+    color: #4b2a67;
+}
+
+.dark-mode .notification-badge {
+    background: #3c2a4d;
+}
+
+.dark-mode .notification-badge a {
+    color: white;
+}
+
+     /*  Filter bar */
+
+
+.new-category-btn {
+    background: white;
+    color: black;
+    font-weight: bold;
+}
+
+.filter-chip-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #f4f1f6;
+    padding: 6px 10px;
+    border-radius: 14px;
+}
+
+.filter-chip {
+    background-color: var(--category-colour, #d6b8de);
+    color: white;
+    padding: 10px 18px;
+    border-radius: 14px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.2s ease;
+}
+
+.filter-chip:hover {
+    transform: translateY(-1px);
+    opacity: 0.92;
+}
+
+.delete-filter-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #c0392b;
+    font-size: 16px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.delete-filter-btn:hover {
+    background: #c0392b;
+    color: white;
+    transform: scale(1.08);
+}
+
+.all-filter {
+    background-color: #444;
+    color: white;
+}
+
+.calendar-view-options {
+    display: flex;
+    gap: 10px;
+    background: white;
+    border-radius: 18px;
+    border: 1px solid black;
+    padding: 10px 18px;
+}
+
+/* view option (Day, Week, Month and Year) */
+
+.view-option {
+    padding: 12px 18px;
+    border-radius: 14px;
+    text-decoration: none;
+    color: black;
+    font-weight: bold;
+}
+
+.view-option:hover {
+    background: #f1e8f5;
+}
+
+.active-view {
+    background: #d6b8de;
+}
+
+.dark-mode .calendar-view-options {
+    background: #333;
+    border-color: #666;
+}
+
+.dark-mode .view-option {
+    color: white;
+}
+
+.dark-mode .active-view {
+    background: #7a4fa3;
+}
+
+
+
+
+
+/* Week view option  */
+
+.week-layout {
+    display: grid;
+    grid-template-columns: 70px 1fr;
+    gap: 14px;
+}
+
+.week-time-column {
+    display: flex;
+    flex-direction: column;
+    min-width: 65px;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 3;
+}
+
+.week-time-spacer {
+    height: 55px;
+}
+
+.week-time-label {
+    height: 42px;
+    font-size: 11px;
+    color: #666;
+    text-align: right;
+    padding-right: 10px;
+    border-top: 1px solid #e6e6e6;
+}
+
+.week-view {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 14px;
+    flex: 1;
+}
+
+.week-day-card {
+    position: relative;
+    background: white;
+    border-radius: 18px;
+    padding: 14px;
+    min-height: 1050px;
+    border: 1px solid #ddd;
+    text-decoration: none;
+    color: inherit;
+    overflow: hidden;
+
+    background-image:
+        repeating-linear-gradient(
+            to bottom,
+            transparent,
+            transparent 41px,
+            #e6e6e6 42px
+        );
+}
+
+.week-day-card h3 {
+    text-align: center;
+    margin-top: 0;
+    height: 34px;
+}
+
+.week-event {
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    background: var(--category-colour, #d6b8de);
+    padding: 8px 10px;
+    border-radius: 12px;
+    color: white;
+    cursor: grab;
+    z-index: 20;
+    min-height: 42px;
+    max-height: 70px;
+    overflow: hidden;
+    font-size: 12px;
+
+    
+}
+
+.week-event-time {
+    font-size: 11px;
+    font-weight: bold;
+    opacity: 0.9;
+    margin-bottom: 4px;
+}
+
+.selected-week-day {
+    border: 3px solid #b57edc;
+    box-shadow: 0 0 14px rgba(181,126,220,0.28);
+}
+
+
+.week-event-title {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.dark-mode .week-time-label {
+    color: #bbb;
+    border-color: #444;
+}
+
+
+.dark-mode .week-day-card {
+    background-color: #2b2b2b;
+    color:white;
+    border-color: #555;
+    background-image:
+        repeating-linear-gradient(
+            to bottom,
+            transparent,
+            transparent 41px,
+            #444 42px
+        );
+}
+
+.dark-mode .week-hour {
+    color: #bbb;
+    border-color: #444;
+}
+
+.dark-mode .selected-week-day {
+    border-color: #9d6bc5;
+}
+
+.overlap-event {
+    box-sizing: border-box;
+}
+
+.day-card,
+.week-day-card {
+    overflow: hidden;
+}
+
+.day-event,
+.week-event {
+    overflow: hidden;
+}
+
+/* Week view Time  */
+
+.week-event-time {
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 4px;
+    opacity: 0.9;
+}
+
+.week-event-title {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.current-week-day {
+    border: 2px solid #b57edc;
+    box-shadow: 0 0 14px rgba(181,126,220,0.25);
+}
+
+.dark-mode .current-week-day {
+    border-color: #9d6bc5;
+}
+
+ /* Day View Option */
+
+ .day-view-header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.day-layout {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    gap: 18px;
+    margin-top: 10px;
+}
+
+.day-layout,
+.week-layout {
+    grid-template-columns: 60px 1fr;
+    gap: 16px;
+    align-items: flex-start;
+}
+
+.day-card {
+    position: relative;
+    background: white;
+    border-radius: 22px;
+    padding: 14px;
+    min-height: 1050px;
+    border: 1px solid #ddd;
+}
+
+.day-event {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    background: var(--category-colour, #d6b8de);
+    color: white;
+    padding: 14px;
+    border-radius: 14px;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.day-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+}
+
+.resize-handle {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 10px;
+    cursor: ns-resize;
+    background: rgba(255,255,255,0.25);
+    border-radius: 0 0 14px 14px;
+}
+
+.dark-mode .day-card {
+    background: #2b2b2b;
+    border-color: #555;
+    background-image:
+        repeating-linear-gradient(
+            to bottom,
+            transparent,
+            transparent 41px,
+            #444 42px
+        );
+}
+
+ /* Year View */
+
+
+.year-view {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    max-width: 850px;
+    margin: 0 auto;
+
+}
+
+.year-month-card {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 22px;
+    min-height: 86px;
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    text-decoration: none;
+    color: black;
+    font-weight: bold;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+    transition: 0.2s ease;
+}
+
+.year-month-card:hover {
+    background: #f1e8f5;
+    transform: translateY(-2px);
+}
+
+.year-view-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.year-view-header h2 {
+    font-size: 42px;
+    font-weight: bold;
+    margin: 0;
+}
+
+.year-month-card h3 {
+    font-size: 24px;
+    margin: 0;
+}
+
+
+.view-subtitle {
+    color: #888;
+    margin-top: -10px;
+    margin-bottom: 20px;
+}
+
+.year-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+}
+
+.dark-mode .year-month-card {
+    background: #2b2b2b;
+    color: white;
+    border-color: #555;
+    
+}
+
+body.dark-mode h2{
+    color:white
+
+}
+
+ /* Today's button */
+
+.today-btn {
+    text-decoration: none;
+    color: black;
+    background: white;
+    border: 1px solid #d6b8de;
+    border-radius: 12px;
+    padding: 10px 18px;
+    font-weight: bold;
+}
+
+.today-btn:hover {
+    background: #f1e8f5;
+}
+
+     /* Calendar month/year Navigation */
+
+.calendar-navigation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 35px;
+}
+
+.month-arrow {
+    text-decoration: none;
+    color: black;
+    font-size: 34px;
+    font-weight: bold;
+}
+
+.dark-mode .month-arrow {
+    color: white;
+}
+
+.month-year-form {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.month-year-form select {
+    
+    padding: 8px 14px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    background: transparent;
+    font-size: 34px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.month-year-form select:hover {
+    background: #f1e8f5;
+    border: 1px solid #d6b8de;
+}
+
+.month-year-form select:focus {
+    outline: none;
+    background: white;
+    border: 1px solid #d6b8de;
+}
+
+.dark-mode .month-year-form select,
+.dark-mode .month-year-form select option {
+    background-color: #1f1f1f;
+    color: white;
+}
+
+.dark-mode .month-year-form select {
+    border: 1px solid #c9a7d8;
+}
+
+    /* Profile Dropdown */
+
+.profile-area {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 220px;
+}
+
+.header-logo {
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
+    transform: scale(1.7);
+
+}
+
+.header-logo-area {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    margin-left: 5px;
+    padding-left: 0;
+}
+
+.profile-dropdown {
+    position: relative;
+    padding: 15px 0;
+    margin-right: 20px;
+}
+
+.profile-btn {
+    background: transparent;
+    border: none;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    color: black;
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 35px;
+    left: 0;
+    background: white;
+    border-radius: 14px;
+    min-width: 190px;
+    box-shadow: 0 5px 14px rgba(0,0,0,0.18);
+    padding: 10px;
+    z-index: 100;
+}
+
+.profile-dropdown:hover .dropdown-menu {
+    display: block;
+}
+
+.dropdown-menu a,
+.dropdown-logout {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    text-decoration: none;
+    color: black;
+    border: none;
+    background: none;
+    text-align: left;
+    cursor: pointer;
+    font-size: 15px;
+    border-radius: 8px;
+}
+
+.dropdown-menu a:hover,
+.dropdown-logout:hover {
+    background: #f1e8f5;
+}
+
+    /* Theme  */ 
+
+.dark-mode {
+    background: #1f1f1f;
+    color: black;
+}
+
+.dark-mode .dashboard,
+.dark-mode .login-page,
+.dark-mode .create-event-background,
+.dark-mode .share-background {
+    background: #1f1f1f;
+}
+
+.dark-mode .event-card,
+.dark-mode .login-card,
+.dark-mode .create-event-card,
+.dark-mode .share-card,
+.dark-mode .event-panel {
+    background: #2b2b2b;
+    color: white;
+}
+
+.dark-mode input,
+.dark-mode select,
+.dark-mode textarea {
+    background: #333;
+    color: white;
+    border-color: #777;
+}
+
+.theme-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.theme-btn {
+    flex: 1;
+    text-align: center;
+    padding: 10px;
+    border-radius: 14px;
+    background: #ece7ef;
+    color: black;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.2s ease;
+}
+
+.theme-btn:hover {
+    background: #d6b8de;
+}
+
+        
+
+        /* Dark Mode Dashboard */
+
+.dark-mode .dashboard-header {
+    background: #2a2230;
+}
+
+.dark-mode .filter-bar {
+    background: #2b2b2b;
+    color:white;
+}
+
+.dark-mode .calendar-cell {
+    background: #2f2f2f;
+    color: white;
+    border-color: #555;
+}
+
+.dark-mode .calendar-cell:hover {
+    background: #3a3a3a;
+}
+
+.dark-mode .selected-day {
+    background: #5a4a66;
+}
+
+.dark-mode .weekday-row {
+    color: white;
+}
+
+.dark-mode .create-btn,
+.dark-mode .nav-button,
+.dark-mode .today-btn,
+.dark-mode .timezone-display {
+    background: #333;
+    color: white;
+    border-color: #666;
+}
+
+.dark-mode .dropdown-menu,
+.dark-mode .timezone-menu {
+    background: #2b2b2b;
+}
+
+.dark-mode .dropdown-menu a,
+.dark-mode .timezone-menu a,
+.dark-mode .dropdown-logout {
+    color: white;
+}
+
+.dark-mode .dropdown-menu a:hover,
+.dark-mode .timezone-menu a:hover,
+.dark-mode .dropdown-logout:hover {
+    background: #444;
+}
+
+.dark-mode .event-description  {
+    background: #333;
+    color: white;
+    
+}
+
+.dark-mode .event-time {
+    color: #ddd;
+}
+
+.dark-mode .empty-events {
+    background: #2b2b2b;
+    color: white;
+    border: 1px solid #555;
+}
+
+.dark-mode .empty-events h3,
+.dark-mode .empty-events p {
+    color: white;
+}
+
+.dark-mode .profile-btn {
+    color: white;
+}
+
+.dark-mode .event-panel {
+    min-height: 500px;
+}
+
+.dark-mode .empty-create-btn {
+    background: #7a4fa3;
+}
+
+    /* Delete account */
+
+.delete-account-btn {
+    width: 48%;
+    padding: 9px;
+    border-radius: 18px;
+    border: 1px solid black;
+    background: #f5d6d6;
+    color: #b00020;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.delete-account-btn:hover {
+    background: #efbcbc;
+}
+
+    /* Timezone Dropdown */
+
+.timezone-dropdown {
+    position: relative;
+    line-height: 0;
+}
+
+.timezone-display span {
+    line-height: 1;
+}
+
+.timezone-display {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    height: 58px;
+    min-width: 90px;
+    padding: 0 24px;
+    background: white;
+    border: 1px solid black;
+    border-radius: 18px;
+    font-weight: bold;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.timezone-icon {
+    width: 54px;
+    height: 54px;
+    object-fit: contain;
+}
+
+.timezone-menu {
+
+    display: none;
+    position: absolute;
+    top: 105%;
+    left: 0;
+    width: 100%;
+    background: white;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 5px 14px rgba(0,0,0,0.18);
+    z-index: 100;
+}
+
+.timezone-menu a {
+
+    display: block;
+    padding: 12px 18px;
+    text-decoration: none;
+    color: black;
+    font-size: 15px;
+}
+
+.timezone-menu a:hover {
+    background: #ece7ef;
+}
+
+.timezone-dropdown:hover .timezone-menu {
+    display: block;
+}
+
+/* Create Event Button */
+
+.create-btn {
+
+    height: 58px;
+    min-width: 190px;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid black;
+    border-radius: 18px;
+    background: white;
+    font-weight: bold;
+    font-size: 18px;
+    text-decoration: none;
+    color: black;
+}
+
+.filter-bar {
+    background: #eeeeee;
+    padding: 15px 45px;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.filter-bar button {
+    border: none;
+    background: white;
+    padding: 6px 25px;
+    border-radius: 6px;
+}
+
+.calendar-layout {
+    display: grid;
+    grid-template-columns: 290px minmax(0, 1fr) 420px;
+    gap: 32px;
+    align-items: start;
+    padding-top: 45px;
+}
+
+.calendar-section h2 {
+    text-align: center;
+    font-size: 26px;
+}
+
+.calendar-section h2 a {
+    text-decoration: none;
+    color: black;
+}
+
+.calendar-section {
+    min-width: 0;
+    position: relative;
+    z-index: 2;
+}
+
+.weekday-row {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    border-top: 1px solid black;
+    border-left: 1px solid black;
+}
+
+.calendar-cell {
+    height: 90px;
+    border-right: 1px solid black;
+    border-bottom: 1px solid black;
+    padding: 5px;
+    text-decoration: none;
+    color: black;
+    background: white;
+}
+
+.calendar-cell:hover {
+    background: #f1e8f5;
+}
+
+.day-number {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.other-month {
+    color: #888;
+}
+
+.selected-day {
+    background: #d9d9d9;
+}
+
+.event-dot {
+    margin-top: 5px;
+    font-size: 12px;
+    background-color: var(--category-colour, #d6b8de);
+    color: black;
+    padding: 3px;
+    border-radius: 4px;
+}
+
+.event-panel {
+    background: white;
+    border: 1px solid black;
+    border-radius: 8px;
+    padding: 25px;
+    min-height: 300px;
+    box-shadow: 0 3px 5px rgba(0, 0, 0, 0.2);
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.event-panel h2 {
+    text-align: center;
+    font-size: 26px;
+}
+
+.no-events {
+    color: #999;
+}
+
+.panel-event {
+    border-bottom: 1px solid #ddd;
+    padding: 10px 0;
+}
+
+
+.empty-create-btn {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 20px;
+    padding: 12px 24px;
+    border-radius: 16px;
+    background: #b57edc;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.2s ease;
+}
+
+.empty-create-btn:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+
+
+/* Event Search Form  */
+
+
+.existing-event-create {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.event-search-form {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.event-search-form input {
+    padding: 9px 14px;
+    border-radius: 14px;
+    border: 1px solid #ccc;
+}
+
+.event-search-form button {
+    padding: 9px 16px;
+    border-radius: 14px;
+    border: none;
+    background: #b57edc;
+    color: white;
+    font-weight: bold;
+}
+
+
+        /* Share Navigation Button on Dashboard  */
+
+.share-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    color: black;
+    font-weight: bold;
+    margin-left: 10px;
+}
+
+.share-link img {
+    width: 25px;
+    height: 16px;
+}
+
+.share-link:hover {
+    opacity: 0.7;
+}
+
+
+/* Toast Success Message */
+
+.toast-message {
+
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    background: #dff6e4;
+    color: #1f6b33;
+    padding: 16px 22px;
+    border-left: 5px solid #34a853;
+    border-radius: 14px;
+    font-weight: bold;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+    z-index: 9999;
+    transition: opacity 0.5s ease;
+}
+
+        /* Edit Navigation Button on Dashboard  */
+
+.edit-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    color: black;
+    font-weight: bold;
+    margin-right: 12px;
+}
+
+.edit-link img {
+    width: 16px;
+    height: 16px;
+}
+
+.edit-link:hover {
+    opacity: 0.7;
+}
+
+ /* Delete Button  */
+
+.delete-link {
+    display: inline-flex;
+    align-items: center;
+    margin-left: 12px;
+    text-decoration: none;
+    color: #b00020;
+    font-weight: bold;
+}
+
+.delete-link:hover {
+    opacity: 0.7;
+}
+
+/* Delete Series Button */
+
+.delete-series-btn {
+
+    width: 220px;
+    height: 62px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #7a4fa3;
+    border: none;
+    border-radius: 18px;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.delete-series-btn:hover {
+    opacity: 0.9;
+}
+
+/* Event Panel Cards */
+
+.event-card {
+
+    background: white;
+    border-radius: 22px;
+    padding: 24px;
+    margin-bottom: 22px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    border: 1px solid #ece7ef;
+}
+
+        /* Event Header */
+
+.event-card-top {
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.event-card-top h3 {
+    margin: 0;
+    font-size: 30px;
+}
+
+        /* Category Badges */
+
+.event-category {
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: bold;
+    color: white;
+    background-color: var(--category-colour);
+}
+
+
+.small-category-link {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: bold;
+    color: #7a4fa3;
+    text-decoration: none;
+}
+
+        /* Event Time */
+
+.event-time {
+
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #444;
+}
+
+/* Event Description */
+
+.event-description {
+
+    margin-top: 14px;
+    margin-bottom: 18px;
+    padding: 14px 16px;
+    background: #f6f1f8;
+    border-left: 5px solid #b57edc;
+    border-radius: 14px;
+    color: #444;
+}
+
+.event-description strong {
+    display: block;
+    margin-bottom: 6px;
+    color: black;
+    font-size: 15px;
+}
+
+.event-description p {
+    margin: 0;
+    line-height: 1.5;
+    font-size: 14px;
+}
+
+.dark-mode .event-description strong,
+.dark-mode .event-description p {
+    color: white;
+}
+
+        /* Recurring Event */
+
+.event-recurring {
+    color: #7a4fa3;
+    font-weight: bold;
+    margin-bottom: 14px;
+}
+
+
+        /* Event Owner */
+
+.event-owner {
+    font-weight: bold;
+    margin-bottom: 18px;
+}
+
+        /* Event Actions */
+
+.event-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.event-action-btn {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 18px;
+    border-radius: 14px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.2s ease;
+}
+
+        /* Edit Button */
+
+.edit-btn {
+
+    background: #ece7ef;
+    color: black;
+}
+
+        /* Export Button */
+
+.export-btn {
+    background: #4aa3c2;
+    color: white;
+}
+
+        /* Delete Button */
+
+.delete-btn {
+
+    background: #d9534f;
+    color: white;
+}
+
+        /* Share Button */
+
+.share-btn {
+
+    background: #7a4fa3;
+    color: white;
+}
+
+
+
+        /* Hover */
+
+.event-action-btn:hover {
+
+    opacity: 0.88;
+    transform: translateY(-1px);
+}
+
+        /* Empty Events */
+
+.empty-events {
+
+    background: white;
+    border-radius: 22px;
+    padding: 40px;
+    text-align: center;
+    color: #666;
+}
+
+.empty-events h3 {
+
+    margin-bottom: 12px;
+    font-size: 28px;
+}
+
+/* Delete Event Page */
+
+.delete-page {
+
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f3eef5;
+}
+
+.delete-card {
+
+    width: 500px;
+    background: white;
+    padding: 45px;
+    border-radius: 24px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    text-align: center;
+}
+
+.delete-card h1 {
+
+    margin-bottom: 20px;
+    font-size: 42px;
+}
+
+.delete-message {
+
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.delete-warning {
+
+    color: #b00020;
+    font-weight: bold;
+    margin-bottom: 35px;
+}
+
+
+.delete-confirm-btn:hover {
+    opacity: 0.9;
+}
+
+.delete-actions {
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin-top: 10px;
+}
+
+.delete-confirm-btn,
+.cancel-btn {
+
+    width: 190px;
+    height: 62px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 18px;
+    font-size: 18px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+body.dark-mode .delete-page {
+    background-color: #1f1f1f;
+    color: white;
+}
+
+body.dark-mode .delete-card {
+    background-color: #2b2b2b;
+    color: white;
+    border: 1px solid #555;
+}
+
+body.dark-mode .delete-card h1,
+body.dark-mode .delete-message,
+body.dark-mode .delete-warning,
+body.dark-mode .delete-message strong {
+    color: white;
+}
+
+body.dark-mode .cancel-btn {
+    background-color: #e6e6e6;
+    color: black;
+}
+
+body.dark-mode .delete-confirm-btn,
+body.dark-mode .delete-series-btn {
+    color: white;
+}
+
+/* Delete Button */
+
+.delete-confirm-btn {
+
+    background: #d9534f;
+    border: none;
+    color: white;
+    cursor: pointer;
+}
+
+.delete-confirm-btn:hover {
+    opacity: 0.9;
+}
+
+/* Cancel Button */
+
+.cancel-btn {
+
+    background: white;
+    border: 1px solid black;
+    color: black;
+    height: 40px;
+}
+
+.cancel-btn:hover {
+    background: #f2f2f2;
+}
+
+/* Save toast */
+
+.save-toast {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: #2e8b57;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 14px;
+    font-weight: bold;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(15px);
+    transition: 0.3s ease;
+    z-index: 9999;
+}
+
+.save-toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.dark-mode .save-toast {
+    background: #3ba66b;
+}
+
+
+        /* Dashboard Navigation Buttons  */
+
+.view-toggle {
+    display: flex;
+    gap: 14px;
+    background: white;
+    padding: 10px 14px;
+    border-radius: 18px;
+    width: fit-content;
+}
+
+.nav-button {
+    width: 150px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e7e2e8;
+    border-radius: 14px;
+    text-decoration: none;
+    color: black;
+    font-size: 20px;
+    font-weight: bold;
+    transition: 0.2s ease;
+}
+
+.nav-button:hover {
+    background: #d9d4db;
+}
+
+.active-button {
+    background: #d0ccd1;
+}
+
+
+/* Create Event  */ 
+
+
+.create-event-background {
+    min-height: 100vh;
+    background: rgba(247, 244, 249, 0.95);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 40px;
+}
+
+.create-event-card {
+    width: 430px;
+    background: white;
+    border: 1px solid black;
+    border-radius: 18px;
+    padding: 25px 40px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.create-event-card h1 {
+    text-align: center;
+    font-size: 26px;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.create-event-card label {
+    display: block;
+    margin-top: 14px;
+    margin-bottom: 6px;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.create-event-card input,
+.create-event-card textarea,
+.create-event-card select {
+    width: 100%;
+    padding: 9px;
+    border: 1px solid #777;
+    border-radius: 14px;
+    box-sizing: border-box;
+}
+
+.create-event-card textarea {
+    min-height: 90px;
+}
+
+.form-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 25px;
+}
+
+.cancel-btn,
+.submit-btn {
+    width: 48%;
+    padding: 9px;
+    border-radius: 18px;
+    border: 1px solid black;
+    text-align: center;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.create-event-card .cancel-btn,  /* Create Reminder Page */
+.create-event-card .submit-btn {
+    height: auto;
+    min-height: 44px;
+} 
+
+.cancel-btn {
+    background: #e5e5e5;
+    color: black;
+}
+
+.submit-btn {
+    background: #d6b8de;
+    color: black;
+}
+
+.cancel-btn:hover,
+.submit-btn:hover {
+    opacity: 0.85;
+}
+
+.form-error {
+    color: red;
+    font-weight: bold;
+}
+
+/* Form Validation Errors */
+
+.errorlist {
+    color: #cc0000;
+    font-size: 12px;
+    margin-top: 5px;
+    margin-bottom: 10px;
+    padding-left: 18px;
+}
+
+.errorlist li {
+    margin-bottom: 4px;
+}
+
+/* Password Requirements */
+
+.password-help {
+    background: #f4eff5;
+    border-radius: 12px;
+    padding: 12px;
+    margin-top: 10px;
+    font-size: 12px;
+    color: #444;
+    text-align: left;
+}
+
+.password-help p {
+    margin-top: 0;
+    font-weight: bold;
+}
+
+.password-help ul {
+    margin: 8px 0 0;
+    padding-left: 18px;
+}
+
+.password-help li {
+    margin-bottom: 5px;
+}
+
+.password-help li {
+    color: #b00020;
+
+    margin-bottom: 6px;
+
+    transition: 0.2s ease;
+}
+
+.password-help li.valid {
+    color: #2e8b57;
+}
+
+/* Share Event Page */
+
+.share-background {
+    min-height: 100vh;
+    background: rgba(247, 244, 249, 0.95);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 40px;
+    padding-top: 50px;
+}
+
+.share-card {
+    width: 460px;
+    background: white;
+    border: 1px solid black;
+    border-radius: 18px;
+    padding: 30px 40px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.share-card h1 {
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 25px;
+    font-size: 30px;
+}
+
+.share-card label {
+    display: block;
+    margin-top: 16px;
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.share-card input,
+.share-card select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #777;
+    border-radius: 14px;
+    box-sizing: border-box;
+}
+
+.permission-help {
+    margin-top: 15px;
+    background: #f4eff5;
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 13px;
+}
+
+.permission-help p {
+    margin: 5px 0;
+}
+
+.dark-mode .permission-help {
+    background: #333;
+    color: white;
+}
+
+.dark-mode .permission-help p {
+    color: white;
+}
+
+.share-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 25px;
+}
+
+.cancel-share-btn,
+.submit-share-btn {
+    width: 48%;
+    padding: 10px;
+    border-radius: 18px;
+    border: 1px solid black;
+    text-align: center;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.cancel-share-btn {
+    background: #e5e5e5;
+    color: black;
+}
+
+.submit-share-btn {
+    background: #d6b8de;
+    color: black;
+}
+
+.cancel-share-btn:hover,
+.submit-share-btn:hover {
+    opacity: 0.85;
+}
+
+.share-preview-card {
+    width: 320px;
+    background: white;
+    border: 1px solid black;
+    border-radius: 18px;
+    padding: 25px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.share-preview-card h2 {
+    text-align: center;
+    margin-top: 0;
+    font-size: 28px;
+}
+
+.preview-info p {
+    margin: 14px 0;
+}
+
+.dark-mode .share-preview-card {
+    background: #2b2b2b;
+    color: white;
+    border-color: #555;
+}
+
+.dark-mode .share-preview-card h2,
+.dark-mode .share-preview-card p {
+    color: white;
+}
+
+.share-success {
+    background: #e8d9ed;
+    padding: 12px;
+    border-radius: 12px;
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.form-error {
+
+    margin-bottom: 10px;
+    padding: 12px 14px;
+    background: #ffe5e5;
+    border-left: 4px solid #d9534f;
+    border-radius: 10px;
+    color: #b00020;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* Reminder Page */
+
+.reminder-page {
+    padding: 45px 60px;
+}
+
+.reminder-container {
+    background: white;
+    border: 1px solid black;
+    border-radius: 14px;
+    padding: 30px 55px;
+    min-height: 500px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.reminder-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.reminder-title-row h1 {
+    font-size: 34px;
+    margin: 0 0 20px;
+}
+
+.create-reminder-btn {
+    background: #d6b8de;
+    color: black;
+    text-decoration: none;
+    padding: 12px 25px;
+    border: 1px solid black;
+    border-radius: 18px;
+    font-weight: bold;
+}
+
+.reminder-section {
+    margin-top: 25px;
+}
+
+.reminder-section summary {
+    cursor: pointer;
+    font-size: 26px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.due-title {
+    color: #ff3333;
+}
+
+.upcoming-title {
+    color: #ff8c1a;
+}
+
+.later-title {
+    color: #666;
+}
+
+.reminder-card {
+    width: 55%;
+    min-height: 95px;
+    margin: 15px auto;
+    background: white;
+    border-radius: 10px;
+    padding: 18px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.18);
+}
+
+.reminder-card h3 {
+    margin-top: 0;
+}
+
+.due-card {
+    border-left: 8px solid #f5d6d6;
+}
+
+.upcoming-card {
+    border-left: 8px solid #f5e6d1;
+}
+
+.later-card {
+    border-left: 8px solid #d9d9d9;
+}
+
+.empty-section {
+    color: #999;
+    text-align: center;
+}
+
+.no-reminders-box {
+    text-align: center;
+    color: #888;
+    padding: 80px;
+}
+
+.no-reminders-box h2 {
+    font-size: 45px;
+}
+
+
+
+   
+
+/* Analytics Dashboard */
+
+.analytics-page {
+    min-height: 100vh;
+    padding: 45px 60px;
+    background: #f7f4f9;
+}
+
+.analytics-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.analytics-header h1 {
+    font-size: 38px;
+    margin: 0;
+}
+
+.analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.analytics-card {
+    background: white;
+    border-radius: 22px;
+    padding: 28px;
+    text-align: center;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    border: 1px solid #ece7ef;
+}
+
+.analytics-card h3 {
+    margin: 0 0 14px;
+    font-size: 18px;
+    color: #666;
+}
+
+.analytics-card p {
+    margin: 0;
+    font-size: 38px;
+    font-weight: bold;
+    color: #7a4fa3;
+}
+
+.wide-card {
+    grid-column: span 2;
+}
+
+.category-analytics {
+    margin-top: 35px;
+    background: white;
+    border-radius: 22px;
+    padding: 28px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+}
+
+.category-analytics h2 {
+    margin-top: 0;
+}
+
+.category-row {
+    justify-content: space-between;
+    display: grid;
+    grid-template-columns: 160px 1fr 50px;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid #eee;
+    font-weight: bold;
+}
+
+.category-bar {
+    height: 100%;
+    background: #b57edc;
+    border-radius: 999px;
+}
+
+
+.category-bar-wrapper {
+    height: 12px;
+    background: #eee;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.analytics-text {
+    font-size: 24px;
+}
+
+.dark-mode .category-bar-wrapper {
+    background: #444;
+}
+
+.dark-mode .category-bar {
+    background: #d6b8de;
+}
+
+.dark-mode .analytics-page {
+    background: #1f1f1f;
+    color:white;
+}
+
+.dark-mode .analytics-card,
+.dark-mode .category-analytics {
+    background: #2b2b2b;
+    color: white;
+    border-color: #555;
+}
+
+.dark-mode .analytics-card h3 {
+    color: #ccc;
+}
+
+.dark-mode .analytics-card p {
+    color: #d6b8de;
+}
+
+.dark-mode .category-row {
+    border-color: #444;
+}
+
+
+/* Responsive Dashboard */
+
+@media (max-width: 900px) {
+
+    .dashboard-header {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(180deg, #d6b8de, #ead7ef);
+        border-radius: 0 0 22px 22px;
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .header-logo-area {
+        background: white;
+        border-radius: 14px;
+        padding: 6px 12px;
+        width: auto;
+    }
+
+    .header-logo {
+        width: 70px;
+        height: auto;
+        transform: none;
+    }
+
+    .view-toggle {
+        display: flex;
+        flex-direction: row;
+        background: white;
+        border-radius: 16px;
+        padding: 6px;
+        gap: 6px;
+    }
+
+    .nav-button {
+        width: 95px;
+        height: 36px;
+        font-size: 13px;
+        border-radius: 12px;
+    }
+
+
+    .header-right {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .timezone-display {
+        min-width: 130px;
+        height: 38px;
+        font-size: 13px;
+        border-radius: 14px;
+    }
+
+    .notification-badge {
+        margin-left: 0;
+    }
+
+    .timezone-icon {
+        width: 26px;
+        height: 26px;
+    }
+
+   .timezone-dropdown,
+    .profile-dropdown {
+        justify-content: center;
+    }
+
+    .profile-btn {
+        background: white;
+        padding: 10px 14px;
+        border-radius: 14px;
+        font-size: 14px;
+    }
+
+    .calendar-view-options {
+        grid-column: 1 / -1;
+        justify-self: center;
+        display: flex;
+        flex-direction: row;
+        background: white;
+        border-radius: 16px;
+        padding: 6px;
+        gap: 6px;
+        border: none;
+    }
+
+    .view-option {
+        padding: 8px 12px;
+        font-size: 13px;
+        border-radius: 12px;
+    }
+
+    .filter-bar {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        padding: 14px;
+    }
+
+    .calendar-layout {
+        grid-template-columns: 1fr;
+        padding: 20px 12px;
+    }
+
+    .mini-calendar-sidebar {
+        display: none;
+    }
+
+    .event-panel {
+        width: 100%;
+        min-width: 0;
+        margin-top: 20px;
+    }
+
+    .calendar-navigation {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+
+    .month-year-form {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .month-year-form select {
+        width: 95px;
+        max-width: 95px;
+        height: 38px;
+        font-size: 16px;
+        padding: 4px 8px;
+    }
+
+    body.dark-mode .month-year-form select,
+    body.dark-mode .month-year-form option {
+        background-color: #1f1f1f;
+        color: white;
+    }
+
+    body.dark-mode .month-year-form select {
+        border: 1px solid #c9a7d8;
+    }
+
+    .month-arrow {
+        font-size: 24px;
+    }
+
+    .today-btn {
+        padding: 8px 12px;
+        font-size: 13px;
+    }
+
+    .calendar-section {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .weekday-row {
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        font-size: 8px;
+    }
+
+    .calendar-grid {
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+    }
+
+    .calendar-cell {
+        height: 62px;
+        padding: 2px;
+    }
+
+    .day-number {
+        font-size: 14px;
+    }
+
+    .event-dot {
+        font-size: 8px;
+        padding: 1px 2px;
+        overflow: hidden;
+        white-space: nowrap;
+    }
+
+    .year-view {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    max-width: 100%;
+    width: 100%;
+    overflow: hidden;
+    }
+
+    .year-month-card {
+        min-height: 90px;
+        padding: 14px;
+        border-radius: 16px;
+    }
+
+    .year-month-card h3 {
+        font-size: 16px;
+    }
+
+    .year-view-header h2 {
+        font-size: 28px;
+    }
+
+    .year-navigation {
+        gap: 14px;
+        margin-bottom: 18px;
+    }
+
+    .dark-mode .dashboard-header {
+    background: linear-gradient(180deg, #2a2230, #1f1f1f);
+    }
+
+    .dark-mode .header-logo-area,
+    .dark-mode .view-toggle,
+    .dark-mode .calendar-view-options,
+    .dark-mode .profile-btn {
+        background: #2b2b2b;
+    }
+
+    /* Forms */
+
+    .create-event-background,
+    .share-background,
+    .delete-page,
+    .login-page,
+    .signup-page {
+        padding: 20px 14px;
+        align-items: flex-start;
+    }
+
+    .create-event-card,
+    .share-card,
+    .delete-card,
+    .login-card,
+    .signup-card {
+        width: 100%;
+        max-width: 420px;
+        box-sizing: border-box;
+        padding: 24px 20px;
+        border-radius: 22px;
+    }
+
+    .create-event-card h1,
+    .share-card h1,
+    .delete-card h1,
+    .login-card h2,
+    .signup-card h2 {
+        font-size: 24px;
+    }
+
+    .create-event-card input,
+    .create-event-card textarea,
+    .create-event-card select,
+    .share-card input,
+    .share-card select,
+    .login-card input,
+    .signup-card input {
+        font-size: 15px;
+        padding: 11px;
+    }
+
+    .form-buttons,
+    .share-buttons,
+    .delete-actions {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .cancel-btn,
+    .submit-btn,
+    .cancel-share-btn,
+    .submit-share-btn,
+    .delete-confirm-btn {
+        width: 100%;
+        box-sizing: border-box;
+    }
+    
+
+    /* Mobile reminders pages */
+
+    .reminder-page {
+        padding: 20px 14px;
+    }
+
+    .reminder-container {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 24px 18px;
+        border-radius: 22px;
+    }
+
+    .reminder-title-row {
+        flex-direction: column;
+        gap: 14px;
+        text-align: center;
+    }
+
+    .reminder-title-row h1 {
+        font-size: 26px;
+    }
+
+    .create-reminder-btn {
+        width: 100%;
+        box-sizing: border-box;
+        text-align: center;
+    }
+
+    .reminder-card {
+        width: 100%;
+        box-sizing: border-box;
+        margin: 14px 0;
+    }
+
+    .reminder-section summary {
+        font-size: 22px;
+    }
+
+    .no-reminders-box {
+        padding: 35px 15px;
+    }
+
+    .no-reminders-box h2 {
+        font-size: 28px;
+    }
+
+    .analytics-page {
+        padding: 25px 16px;
+    }
+
+    .analytics-header {
+        flex-direction: column;
+        gap: 16px;
+        text-align: center;
+    }
+
+    .analytics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .wide-card {
+        grid-column: span 1;
+    }
+
+    .category-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    }
+
+

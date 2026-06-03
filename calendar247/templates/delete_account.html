@@ -1,0 +1,43 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Delete Account</title>
+    <link rel="stylesheet" href="{% static 'calendar247/css/style.css' %}?v=109">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<div class="create-event-background">
+    <div class="create-event-card">
+
+        <h1>Delete Account</h1>
+
+        <p class="form-error">
+            Warning: deleting your account will permanently remove your events and reminders.
+        </p>
+
+        {% if messages %}
+            {% for message in messages %}
+                <p class="form-error">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+
+            <label>Enter Password to Confirm</label>
+            <input type="password" name="password" required>
+
+            <div class="form-buttons">
+                <a href="{% url 'event_list' %}" class="cancel-btn">Cancel</a>
+                <button type="submit" class="delete-account-btn">Delete Account</button>
+            </div>
+        </form>
+
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,39 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Category</title>
+    <link rel="stylesheet" href="{% static 'calendar247/css/style.css' %}?v=109">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<div class="create-event-background">
+
+    <div class="create-event-card">
+
+        <h1>Create Category</h1>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <label>Category Name</label>
+            {{ form.name }}
+
+            <label>Category Colour</label>
+            {{ form.colour }}
+
+            <div class="form-buttons">
+                <a href="{% url 'event_list' %}" class="cancel-btn">Cancel</a>
+                <button type="submit" class="submit-btn">Create Category</button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

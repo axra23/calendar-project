@@ -1,0 +1,189 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Reminders</title>
+    <link rel="stylesheet" href="{% static 'calendar247/css/style.css' %}?v=109">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body class="{% if request.session.theme == 'dark' %}dark-mode{% endif %}">
+
+<div class="dashboard">
+
+    <header class="dashboard-header">
+
+        <div class="header-logo-area">
+
+            <a href="{% url 'event_list' %}">
+
+                <img src="{% static 'calendar247/images/logo.png' %}" 
+                    alt="Logo"
+                    class="header-logo">
+            </a>
+        </div>
+
+        <div class="view-toggle">
+            <a href="{% url 'event_list' %}" class="nav-button active-button">Calendar</a>
+            <a href="{% url 'reminder_list' %}" class="nav-button">Reminders</a>
+        </div>
+
+        <div class="timezone-dropdown">
+
+        <div class="timezone-display">
+
+            <img src="{% static 'calendar247/images/timezone.png' %}"
+                alt="Timezone"
+                class="timezone-icon">
+
+            <span>
+                {% for value, label in timezone_choices %}
+                    {% if value == display_timezone %}
+                        {{ label }}
+                    {% endif %}
+                {% endfor %}
+            </span>
+
+        </div>
+
+    <div class="timezone-menu">
+
+        {% for value, label in timezone_choices %}
+
+            <a href="?display_timezone={{ value }}">
+                {{ label }}
+            </a>
+
+        {% endfor %}
+
+    </div>
+
+        </div>
+
+        <a href="{% url 'create_event' %}" class="create-btn">+ Create Event</a>
+
+        <div class="profile-dropdown">
+            <button class="profile-btn">
+                {{ user.first_name }} ▼
+            </button>
+
+            <div class="dropdown-menu">
+                <a href="{% url 'profile_settings' %}">Profile Settings</a>
+                <a href="{% url 'delete_account' %}">Delete Account</a>
+
+                <form action="{% url 'logout' %}" method="post">
+                    {% csrf_token %}
+                    <button type="submit" class="dropdown-logout">Logout</button>
+                </form>
+            </div>
+        </div>
+
+</header>
+
+    <main class="reminder-page">
+
+        <section class="reminder-container">
+            <div class="reminder-title-row">
+                <h1>Reminders</h1>
+                <a href="{% url 'create_reminder' %}" class="create-reminder-btn">+ Create Reminder</a>
+            </div>
+
+            {% if due_soon_reminders or upcoming_reminders or later_reminders %}
+
+                <details open class="reminder-section">
+                    <summary class="due-title">Due Soon ({{ due_soon_reminders|length }})</summary>
+
+                    {% for reminder in due_soon_reminders %}
+                        <div class="reminder-card due-card">
+                            <h3>🔔 {{ reminder.event_title }}</h3>
+                            <p>🕒 {{ reminder.reminder_time }} ({{ reminder.display_timezone }})</p>
+                            <p>🔔 {{ reminder.message }}</p>
+
+                            {% if reminder.is_owner %}
+                                <p><strong>Owner</strong></p>
+
+                                <form method="post" action="{% url 'delete_reminder' reminder.id %}">
+                                    {% csrf_token %}
+                                    <button type="submit" class="delete-btn">
+                                        Delete Reminder
+                                    </button>
+                                </form>
+                            {% else %}
+                                <p><strong>Shared by {{ reminder.owner_username }}</strong></p>
+                            {% endif %}
+                            
+                        </div>
+                    {% empty %}
+                        <p class="empty-section">No due soon reminders.</p>
+                    {% endfor %}
+                </details>
+
+                <details open class="reminder-section">
+                    <summary class="upcoming-title">Upcoming ({{ upcoming_reminders|length }})</summary>
+
+                    {% for reminder in upcoming_reminders %}
+                        <div class="reminder-card upcoming-card">
+                            <h3>🔔 {{ reminder.event_title }}</h3>
+                            <p>🕒 {{ reminder.reminder_time }} ({{ reminder.display_timezone }})</p>
+                            <p>🔔 {{ reminder.message }}</p>
+
+                           {% if reminder.is_owner %}
+                                <p><strong>Owner</strong></p>
+
+                                <form method="post" action="{% url 'delete_reminder' reminder.id %}">
+                                    {% csrf_token %}
+                                    <button type="submit" class="delete-btn">
+                                        Delete Reminder
+                                    </button>
+                                </form>
+                            {% else %}
+                                <p><strong>Shared by {{ reminder.owner_username }}</strong></p>
+                            {% endif %}
+                        </div>
+                    {% empty %}
+                        <p class="empty-section">No upcoming reminders.</p>
+                    {% endfor %}
+                </details>
+
+                <details class="reminder-section">
+                    <summary class="later-title">Later ({{ later_reminders|length }})</summary>
+
+                    {% for reminder in later_reminders %}
+                        <div class="reminder-card later-card">
+                            <h3>🔔 {{ reminder.event_title }}</h3>
+                            <p>🕒 {{ reminder.reminder_time }} ({{ reminder.display_timezone }})</p>
+                            <p>🔔 {{ reminder.message }}</p>
+
+                            {% if reminder.is_owner %}
+                                <p><strong>Owner</strong></p>
+
+                                <form method="post" action="{% url 'delete_reminder' reminder.id %}">
+                                    {% csrf_token %}
+                                    <button type="submit" class="delete-btn">
+                                        Delete Reminder
+                                    </button>
+                                </form>
+                            {% else %}
+                                <p><strong>Shared by {{ reminder.owner_username }}</strong></p>
+                            {% endif %}
+                        </div>
+                    {% empty %}
+                        <p class="empty-section">No later reminders.</p>
+                    {% endfor %}
+                </details>
+
+            {% else %}
+                <div class="no-reminders-box">
+                    <h2>🔔</h2>
+                    <p>No reminders scheduled.</p>
+                </div>
+            {% endif %}
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

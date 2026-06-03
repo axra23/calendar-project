@@ -1,0 +1,923 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Calendar Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'calendar247/css/style.css' %}?v=109">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+</head>
+<body class="{% if request.session.theme == 'dark' %}dark-mode{% endif %}">
+
+<div class="dashboard">
+    <header class="dashboard-header">
+
+        <div class="header-logo-area">
+
+            <a href="{% url 'event_list' %}">
+
+                <img src="{% static 'calendar247/images/logo.png' %}" 
+                    alt="Logo"
+                    class="header-logo">
+            </a>
+
+        </div>
+
+        <div class="view-toggle">
+            
+            <a href="{% url 'event_list' %}" class="nav-button active-button">Calendar</a>
+            <a href="{% url 'reminder_list' %}" class="nav-button">Reminders</a>
+            <a href="{% url 'analytics_dashboard' %}" class="nav-button">Analytics</a>
+        </div>
+        <div class="header-right">
+                {% if due_soon_count > 0 %}
+                    <div class="notification-badge">
+                        <a href="{% url 'reminder_list' %}">
+
+                            🔔 {{ due_soon_count }} Due Soon
+
+                        </a>
+                    </div>
+                {% endif %}
+
+                <div class="timezone-dropdown">
+
+                <div class="timezone-display">
+
+                    <img src="{% static 'calendar247/images/timezone.png' %}"
+                        alt="Timezone"
+                        class="timezone-icon">
+
+                    <span>
+                        {% for value, label in timezone_choices %}
+                            {% if value == display_timezone %}
+                                {{ label }}
+                            {% endif %}
+                        {% endfor %}
+                    </span>
+
+                </div>
+
+            <div class="timezone-menu">
+
+                {% for value, label in timezone_choices %}
+
+                    <a href="?view={{ calendar_view }}&year={{ year }}&month={{ month }}&selected_date={{ selected_date|date:'Y-m-d' }}&display_timezone={{ value }}{% if search_query %}&search={{ search_query }}{% endif %}">
+                        {{ label }}
+                    </a>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+                <div class="calendar-view-options">
+
+                    <a href="?view=day&year={{ year }}&month={{ month }}&selected_date={{ selected_date|date:'Y-m-d' }}&display_timezone={{ display_timezone }}"
+                    class="view-option {% if calendar_view == 'day' %}active-view{% endif %}">
+                        Day
+                    </a>
+
+                    <a href="?view=week&display_timezone={{ display_timezone }}"
+                    class="view-option {% if calendar_view == 'week' %}active-view{% endif %}">
+                        Week
+                    </a>
+
+                    <a href="?view=month&display_timezone={{ display_timezone }}"
+                    class="view-option {% if calendar_view == 'month' %}active-view{% endif %}">
+                        Month
+                    </a>
+
+                    <a href="?view=year&display_timezone={{ display_timezone }}"
+                    class="view-option {% if calendar_view == 'year' %}active-view{% endif %}">
+                        Year
+                    </a>
+
+                </div>
+
+                <div class="profile-dropdown">
+                    <button class="profile-btn">
+                        {{ user.first_name }} ▼
+                    </button>
+
+                    <div class="dropdown-menu">
+                        <a href="{% url 'profile_settings' %}">Profile Settings</a>
+                        <a href="{% url 'delete_account' %}">Delete Account</a>
+
+                        <form action="{% url 'logout' %}" method="post">
+                            {% csrf_token %}
+                            <button type="submit" class="dropdown-logout">Logout</button>
+                        </form>
+                    </div>
+                </div>
+        </div>
+
+    </header>
+
+    <section class="filter-bar">
+
+        <span>Filters:</span>
+
+        <form method="get" class="event-search-form">
+            <input type="hidden" name="view" value="{{ calendar_view }}">
+            <input type="hidden" name="display_timezone" value="{{ display_timezone }}">
+
+            <input type="text"
+                name="search"
+                placeholder="Search events..."
+                value="{{ search_query }}">
+
+            <button type="submit">Search</button>
+        </form>
+
+            <div class="filter-chip-wrapper">
+                <a href="?view={{ calendar_view }}&display_timezone={{ display_timezone }}"
+                class="filter-chip all-filter">
+                    All
+                </a>
+            </div>
+            
+        
+
+        {% for category in user.event_categories.all %}
+
+            <div class="filter-chip-wrapper">
+
+                <a href="?category={{ category.name }}&display_timezone={{ display_timezone }}"
+                    class="filter-chip"
+                    style="--category-colour: {{ category.colour }};">
+                        {{ category.name }}
+                    </a>
+
+                <a href="{% url 'delete_category' category.id %}"
+                class="delete-filter-btn">
+                    ×
+                </a>
+
+            </div>
+
+        {% endfor %}
+
+    </section>
+
+    <main class="calendar-layout">
+        <aside class="mini-calendar-sidebar">
+
+            <div class="mini-calendar-header">
+
+                <a href="?view={{ calendar_view }}&year={{ previous_month_year }}&month={{ previous_month_number }}&display_timezone={{ display_timezone }}"
+                class="mini-arrow">
+                    &lt;
+                </a>
+
+                <h3>{{ month_name }} {{ year }}</h3>
+
+                <a href="?view={{ calendar_view }}&year={{ next_month_year }}&month={{ next_month_number }}&display_timezone={{ display_timezone }}"
+                class="mini-arrow">
+                    &gt;
+                </a>
+            </div>
+
+            <div class="mini-weekdays">
+                <span>M</span>
+                <span>T</span>
+                <span>W</span>
+                <span>T</span>
+                <span>F</span>
+                <span>S</span>
+                <span>S</span>
+            </div>
+
+            <div class="mini-calendar-grid">
+
+                {% for week in mini_calendar %}
+                    {% for day in week %}
+
+                        <a href="?year={{ day.year }}&month={{ day.month }}&selected_date={{ day|date:'Y-m-d' }}&view={{ calendar_view }}&display_timezone={{ display_timezone }}"
+                        class="mini-calendar-day
+                        {% if day == today %}mini-today{% endif %}
+                        {% if day == selected_date %}mini-selected-day{% endif %}">
+
+                           <div class="mini-day-number">
+                                {{ day.day }}
+                            </div>
+
+                            <div class="mini-event-dots">
+
+                                {% for event_date, events in event_days.items %}
+                                    {% if event_date == day %}
+
+                                        {% for event in events|slice:":3" %}
+
+                                            <span class="mini-event-dot"
+                                                data-colour="{{ event.category_colour }}">
+                                            </span>
+
+                                        {% endfor %}
+
+                                    {% endif %}
+                                {% endfor %}
+
+                            </div>
+
+                        </a>
+
+                    {% endfor %}
+                {% endfor %}
+
+            </div>
+
+        </aside>
+
+        {% if calendar_view == "month" %}
+
+        <section class="calendar-section">
+        <div class="calendar-navigation">
+        
+    <a class="today-btn"
+    href="?year={{ today.year }}&month={{ today.month }}&selected_date={{ today|date:'Y-m-d' }}&display_timezone={{ display_timezone }}">
+        Today
+    </a>
+
+    <a class="month-arrow"
+       href="?year={{ previous_year }}&month={{ previous_month }}&display_timezone={{ display_timezone }}">
+        &lt;
+    </a>
+
+    <form method="get" class="month-year-form">
+
+        <input type="hidden"
+               name="display_timezone"
+               value="{{ display_timezone }}">
+
+        <select name="month" onchange="this.form.submit()">
+
+            {% for month_number, month_label in month_choices %}
+
+                <option value="{{ month_number }}"
+                    {% if month_number == month %}selected{% endif %}>
+                    {{ month_label }}
+                </option>
+
+            {% endfor %}
+
+        </select>
+
+        <select name="year" onchange="this.form.submit()">
+
+            {% for y in year_choices %}
+
+                <option value="{{ y }}"
+                    {% if y == year %}selected{% endif %}>
+                    {{ y }}
+                </option>
+
+            {% endfor %}
+
+        </select>
+
+    </form>
+
+    <a class="month-arrow"
+       href="?year={{ next_year }}&month={{ next_month }}&display_timezone={{ display_timezone }}">
+        &gt;
+    </a>
+
+</div>
+
+            <div class="weekday-row">
+                <strong>Monday</strong>
+                <strong>Tuesday</strong>
+                <strong>Wednesday</strong>
+                <strong>Thursday</strong>
+                <strong>Friday</strong>
+                <strong>Saturday</strong>
+                <strong>Sunday</strong>
+            </div>
+
+            <div class="calendar-grid">
+                {% for week in calendar_weeks %}
+                    {% for day in week %}
+                        <a class="calendar-cell {% if day.month != month %}other-month{% endif %} {% if day == selected_date %}selected-day{% endif %}"
+                           href="?year={{ year }}&month={{ month }}&selected_date={{ day|date:'Y-m-d' }}&display_timezone={{ display_timezone }}">
+
+                            <span class="day-number">{{ day.day }}</span>
+
+                            {% for event_date, events in event_days.items %}
+                                {% if event_date == day %}
+                                    {% for event in events %}
+                                        <div class="event-dot"
+                                            style="--category-colour: {{ event.category_colour }};">
+                                            {{ event.title }}
+                                        </div>
+                                    {% endfor %}
+                                {% endif %}
+                            {% endfor %}
+                        </a>
+                    {% endfor %}
+                {% endfor %}
+            </div>
+        </section>
+        {% endif %}
+
+        {% if calendar_view == "week" %}
+
+        <section class="calendar-section">
+
+            <div class="day-navigation">
+
+                <a href="?view=week&selected_date={{ today|date:'Y-m-d' }}&display_timezone={{ display_timezone }}"
+                    class="today-btn">
+                    Today
+                </a>
+
+                <a href="?view=week&year={{ previous_week.year }}&month={{ previous_week.month }}&selected_date={{ previous_week|date:'Y-m-d' }}&display_timezone={{ display_timezone }}"
+                class="month-arrow">
+                    &lt;
+                </a>
+
+                <h2>
+                    Week of {{ selected_week.0|date:"F d Y" }}
+                </h2>
+
+                <a href="?view=week&year={{ next_week.year }}&month={{ next_week.month }}&selected_date={{ next_week|date:'Y-m-d' }}&display_timezone={{ display_timezone }}"
+                class="month-arrow">
+                    &gt;
+                </a>
+
+            </div>
+            
+            <div class="week-layout">
+
+                <div class="week-time-column">
+
+                    <div class="week-time-spacer"></div>
+
+                    {% for hour in hours %}
+                        <div class="week-time-label">
+                            {{ hour }}:00
+                        </div>
+                    {% endfor %}
+
+                </div>
+
+                <div class="week-view">
+
+                    {% for day in selected_week %}
+
+                        <a href="?view=week&year={{ year }}&month={{ month }}&selected_date={{ day|date:'Y-m-d' }}&display_timezone={{ display_timezone }}"
+                            class="week-day-card
+                            {% if day == today %}current-week-day{% endif %}
+                            {% if day == selected_date %}selected-week-day{% endif %}"
+                            data-date="{{ day|date:'Y-m-d' }}">
+
+                            <h3>{{ day|date:"D d" }}</h3>
+
+                            {% for event_date, events in event_days.items %}
+                                {% if event_date == day %}
+                                    {% for event in events %}
+
+                                        <div class="week-event overlap-event"
+                                            draggable="true"
+                                            data-event-id="{{ event.id }}"
+                                            data-top="{{ event.top_position }}"
+                                            data-overlap-index="{{ event.overlap_index }}"
+                                            data-overlap-count="{{ event.overlap_count }}"
+                                            style="--category-colour: {{ event.category_colour }};">
+
+                                            <div class="week-event-time">
+                                                {{ event.start_time }}
+                                            </div>
+
+                                            <div class="week-event-title">
+                                                {{ event.title }}
+                                            </div>
+
+                                        </div>
+
+                                    {% endfor %}
+                                {% endif %}
+                            {% endfor %}
+
+                            </a>
+
+                    {% endfor %}
+                    
+
+                </div>
+
+            </div>
+
+        </section>
+
+        {% endif %}
+
+        {% if calendar_view == "day" %}
+
+        <section class="calendar-section">
+
+            <div class="day-view-header">
+                <div class="day-navigation">
+
+                    <a href="?view=day&selected_date={{ today|date:'Y-m-d' }}&display_timezone={{ display_timezone }}"
+                        class="today-btn">
+                        Today
+                    </a>
+
+                    <a href="?view=day&selected_date={{ previous_day|date:'Y-m-d' }}&display_timezone={{ display_timezone }}"
+                    class="month-arrow">
+                        &lt;
+                    </a>
+
+                    <h2>
+                        {{ selected_date|date:"l, F d Y" }}
+                    </h2>
+
+                    <a href="?view=day&selected_date={{ next_day|date:'Y-m-d' }}&display_timezone={{ display_timezone }}"
+                    class="month-arrow">
+                        &gt;
+                    </a>
+
+                </div>
+                <p class="view-subtitle">
+                    Day View
+                </p>
+            </div>
+
+            <div class="day-layout">
+
+                <div class="week-time-column">
+
+                    <div class="week-time-spacer"></div>
+
+                    {% for hour in hours %}
+                        <div class="week-time-label">
+                            {{ hour }}:00
+                        </div>
+                    {% endfor %}
+
+                </div>
+
+                <div class="day-card">
+
+                    {% for event in day_events %}
+
+                        <div class="day-event overlap-event"
+                            data-top="{{ event.top_position }}"
+                            data-height="{{ event.height }}"
+                            data-overlap-index="{{ event.overlap_index }}"
+                            data-overlap-count="{{ event.overlap_count }}"
+                            data-event-id="{{ event.id }}"
+                            style="--category-colour: {{ event.category_colour }};">
+
+                            <div class="week-event-time">
+                                <span class="event-start-time">{{ event.start_time }}</span> -
+                                <span class="event-end-time">{{ event.end_time }}</span>
+                            </div>
+
+                            <div class="week-event-title">
+                                {{ event.title }}
+                            </div>
+
+                            <div class="resize-handle"></div>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        </section>
+
+        {% endif %}
+
+        {% if calendar_view == "year" %}
+
+        <section class="calendar-section">
+
+            <div class="year-view-header year-navigation">
+
+                <a href="?view=year&year={{ today.year }}&display_timezone={{ display_timezone }}"
+                    class="today-btn">
+                    Today
+                </a>
+
+                <a href="?view=year&year={{ previous_calendar_year }}&display_timezone={{ display_timezone }}"
+                class="month-arrow">
+                    &lt;
+                </a>
+
+                <h2>{{ year }}</h2>
+
+                <a href="?view=year&year={{ next_calendar_year }}&display_timezone={{ display_timezone }}"
+                class="month-arrow">
+                    &gt;
+                </a>
+
+            </div>
+
+            <div class="year-view">
+
+                {% for month_number, month_name in year_months %}
+
+                    <a href="?view=month&year={{ year }}&month={{ month_number }}&display_timezone={{ display_timezone }}"
+                    class="year-month-card">
+
+                        <h3>{{ month_name }}</h3>
+
+                    </a>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+        {% endif %}
+
+        <aside class="event-panel">
+
+            {% if search_query %}
+
+                <h2>Search results for "{{ search_query }}"</h2>
+                
+                {% if search_results %}
+
+                    {% for event in search_results %}
+
+                        <div class="event-card">
+
+                            <div class="event-card-top">
+
+                                <h3>{{ event.title }}</h3>
+                                <p><strong>Date:</strong> {{ event.event_date }}</p>
+
+                                <span class="event-category"
+                                    style="--category-colour: {{ event.category_colour }};">
+                                    {{ event.category }}
+                                </span>
+
+                            </div>
+
+                            <p class="event-time">
+                                {{ event.start_time }} - {{ event.end_time }} •
+                                {% for value, label in timezone_choices %}
+                                    {% if value == event.timezone %}
+                                        {{ label }}
+                                    {% endif %}
+                                {% endfor %}
+                            </p>
+
+                            {% if event.location %}
+                                <p><strong>Location:</strong> {{ event.location }}</p>
+                            {% endif %}
+
+                            {% if event.recurrence_type != "none" %}
+                                <p class="event-recurring">
+                                    🔁 {{ event.recurrence_type|title }} Event
+                                </p>
+                            {% endif %}
+
+                            {% if event.description %}
+                                <div class="event-description">
+                                    <strong>Description:</strong>
+                                    <p>{{ event.description }}</p>
+                                </div>
+                            {% endif %}
+
+                            <p class="event-owner">
+                                {% if event.is_owner %}
+                                    Owner
+                                {% else %}
+                                    Shared by {{ event.owner_username }}
+                                {% endif %}
+                            </p>
+
+                            <div class="event-actions">
+
+                                {% if event.can_edit %}
+                                    <a href="{% url 'edit_event' event.id %}"
+                                    class="event-action-btn edit-btn">
+                                        ✏ Edit
+                                    </a>
+                                {% endif %}
+
+                                <a href="{% url 'export_event_ics' event.id %}"
+                                class="event-action-btn export-btn">
+                                    ⬇ Export
+                                </a>
+
+                                {% if event.is_owner %}
+                                    <a href="{% url 'delete_event' event.id %}"
+                                    class="event-action-btn delete-btn">
+                                        🗑 Delete
+                                    </a>
+
+                                    <a href="{% url 'share_event' event.id %}"
+                                    class="event-action-btn share-btn">
+                                        ↗ Share
+                                    </a>
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <div class="empty-events">
+                        <h3>No matching events found</h3>
+                        <p>Try searching by a different title, description, or location.</p>
+                    </div>
+
+                {% endif %}
+
+            {% else %}
+
+                <h2>{{ selected_date|date:"F d Y" }}</h2>
+
+                {% if selected_events %}
+
+                    {% for event in selected_events %}
+
+                        <div class="event-card">
+
+                            <div class="event-card-top">
+
+                                <h3>{{ event.title }}</h3>
+
+                                <span class="event-category"
+                                    style="--category-colour: {{ event.category_colour }};">
+                                    {{ event.category }}
+                                </span>
+
+                            </div>
+
+                            <p class="event-time">
+                                {{ event.start_time }} - {{ event.end_time }} •
+                                {% for value, label in timezone_choices %}
+                                    {% if value == event.timezone %}
+                                        {{ label }}
+                                    {% endif %}
+                                {% endfor %}
+                            </p>
+
+                            {% if event.location %}
+                                <p><strong>Location:</strong> {{ event.location }}</p>
+                            {% endif %}
+
+                            {% if event.recurrence_type != "none" %}
+                                <p class="event-recurring">
+                                    🔁 {{ event.recurrence_type|title }} Event
+                                </p>
+                            {% endif %}
+
+                            {% if event.description %}
+                                <div class="event-description">
+                                    <strong>Description:</strong>
+                                    <p>{{ event.description }}</p>
+                                </div>
+                            {% endif %}
+
+                            <p class="event-owner">
+                                {% if event.is_owner %}
+                                    Owner
+                                {% else %}
+                                    Shared by {{ event.owner_username }}
+                                {% endif %}
+                            </p>
+
+                            <div class="event-actions">
+
+                                {% if event.can_edit %}
+                                    <a href="{% url 'edit_event' event.id %}"
+                                    class="event-action-btn edit-btn">
+                                        ✏ Edit
+                                    </a>
+                                {% endif %}
+
+                                <a href="{% url 'export_event_ics' event.id %}"
+                                class="event-action-btn export-btn">
+                                    ⬇ Export
+                                </a>
+
+                                {% if event.is_owner %}
+                                    <a href="{% url 'delete_event' event.id %}"
+                                    class="event-action-btn delete-btn">
+                                        🗑 Delete
+                                    </a>
+
+                                    <a href="{% url 'share_event' event.id %}"
+                                    class="event-action-btn share-btn">
+                                        ↗ Share
+                                    </a>
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <div class="empty-events">
+                        <h3>No events scheduled</h3>
+                        <p>Create an event to get started.</p>
+                    
+                
+                        <a href="{% url 'create_event' %}?selected_date={{ selected_date|date:'Y-m-d' }}"
+                        class="empty-create-btn">
+                            + Create Event
+                        </a>
+                    </div>
+
+                {% endif %}
+
+            {% endif %}
+            
+            {% if selected_events or search_results %}
+                <div class="existing-event-create">
+                    <a href="{% url 'create_event' %}?selected_date={{ selected_date|date:'Y-m-d' }}"
+                    class="empty-create-btn">
+                        + Create Event
+                    </a>
+                </div>
+            {% endif %}
+
+
+        </aside>
+
+    </main>
+
+</div>
+
+<div id="save-toast" class="save-toast">
+    Saved
+</div>
+
+<script>
+document.querySelectorAll(".week-event").forEach(event => {
+    const top = event.dataset.top;
+
+    if (top) {
+        event.style.top = `${top}px`;
+    }
+});
+
+let draggedEventId = null;
+
+document.querySelectorAll(".week-event").forEach(event => {
+    event.addEventListener("dragstart", function (e) {
+        e.stopPropagation();
+        draggedEventId = this.dataset.eventId;
+    });
+});
+
+document.querySelectorAll(".week-day-card").forEach(dayCard => {
+    dayCard.addEventListener("dragover", function (e) {
+        e.preventDefault();
+    });
+
+    dayCard.addEventListener("drop", function (e) {
+        e.preventDefault();
+
+        const newDate = this.dataset.date;
+
+        fetch(`/events/${draggedEventId}/move/`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "X-CSRFToken": "{{ csrf_token }}"
+            },
+            body: JSON.stringify({
+                new_date: newDate
+            })
+        }).then(() => {
+            window.location.reload();
+        });
+    });
+});
+
+document.querySelectorAll(".day-event").forEach(event => {
+
+    const top = event.dataset.top;
+    const height = event.dataset.height;
+
+    if (top) {
+        event.style.top = `${top}px`;
+    }
+
+    if (height) {
+        event.style.height = `${height}px`;
+    }
+
+});
+
+
+document.querySelectorAll(".overlap-event").forEach(event => {
+    const index = Number(event.dataset.overlapIndex);
+    const count = Number(event.dataset.overlapCount);
+
+    if (count > 1) {
+        const gap = 6;
+        const totalGap = gap * (count - 1);
+        const width = (100 - totalGap) / count;
+
+        event.style.width = `calc(${width}% - 4px)`;
+        event.style.left = `calc(14px + ${index} * (${width}% + ${gap}px))`;
+    }
+});
+
+document.querySelectorAll(".resize-handle").forEach(handle => {
+
+    handle.addEventListener("mousedown", function (e) {
+
+        e.preventDefault();
+
+        const eventBox = this.parentElement;
+
+        const startY = e.clientY;
+        const startHeight = parseInt(
+            window.getComputedStyle(eventBox).height
+        );
+
+        function resizeEvent(moveEvent) {
+
+            const newHeight =
+                startHeight + (moveEvent.clientY - startY);
+
+            if (newHeight > 52) {
+                eventBox.style.height = `${newHeight}px`;
+            }
+        }
+
+        function stopResize() {
+
+    const finalHeight = parseInt(
+        window.getComputedStyle(eventBox).height
+    );
+
+   fetch(`/events/${eventBox.dataset.eventId}/resize/`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "X-CSRFToken": "{{ csrf_token }}"
+        },
+        body: JSON.stringify({
+            height: finalHeight
+        })
+    })
+
+    .then(response => response.json())
+    .then(data => {
+        console.log("Resize saved:", data);
+
+        if (data.success) {
+            const endTimeText = eventBox.querySelector(".event-end-time");
+
+            if (endTimeText) {
+                endTimeText.textContent = data.new_end_time;
+            }
+
+            showSaveToast();
+        }
+    });
+
+    document.removeEventListener("mousemove", resizeEvent);
+    document.removeEventListener("mouseup", stopResize);
+    }
+
+        document.addEventListener("mousemove", resizeEvent);
+        document.addEventListener("mouseup", stopResize);
+
+    });
+
+});
+
+document.querySelectorAll(".mini-event-dot").forEach(dot => {
+    dot.style.backgroundColor = dot.dataset.colour;
+});
+
+function showSaveToast() {
+    const toast = document.getElementById("save-toast");
+
+    if (!toast) return;
+
+    toast.classList.add("show");
+
+    setTimeout(() => {
+        toast.classList.remove("show");
+    }, 2000);
+}
+
+</script>
+
+</body>
+</html>

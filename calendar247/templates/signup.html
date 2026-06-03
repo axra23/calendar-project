@@ -1,0 +1,132 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Account</title>
+    <link rel="stylesheet" href="{% static 'calendar247/css/style.css' %}?v=109">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+    <main class="signup-page">
+        <img src="{% static 'calendar247/images/logo.png' %}" 
+        alt="24/7 Logo" 
+        class="auth-logo">
+        <h1>Welcome To Twenty-Four 7</h1>
+        <p class="page-subtitle">Start organising your schedule today.</p>
+
+        <section class="signup-card">
+            <h2>Create Account</h2>
+
+            <form method="post">
+                {% csrf_token %}
+
+                <label>First Name *</label>
+                {{ form.first_name }}
+                {{ form.first_name.errors }}
+
+                <label>Last Name *</label>
+                {{ form.last_name }}
+                {{ form.last_name.errors }}
+
+                <label>Username *</label>
+                {{ form.username }}
+                {{ form.username.errors }}
+
+                <label>Email Address *</label>
+                {{ form.email }}
+                {{ form.email.errors }}
+
+                <label>Password *</label>
+                {{ form.password1 }}
+                {{ form.password1.errors }}
+
+                <div class="password-help">
+                    <p>Password must contain:</p>
+
+                    <ul>
+                        <li id="length-check">❌ At least 8 characters</li>
+                        <li id="uppercase-check">❌ At least 1 uppercase letter</li>
+                        <li id="lowercase-check">❌ At least 1 lowercase letter</li>
+                        <li id="number-check">❌ At least 1 number</li>
+                        <li id="special-check">❌ At least 1 special character</li>
+                    </ul>
+                </div>
+
+                <label>Confirm Password *</label>
+                {{ form.password2 }}
+                {{ form.paddword2.errors }}
+
+                <button type="submit">Create Account</button>
+            </form>
+
+            <p class="signup-text">
+                Already have an account?
+                <a href="{% url 'login' %}">Login</a>
+            </p>
+        </section>
+
+        <p class="terms">
+            By continuing, you agree to our Terms of Service and Privacy Policy
+        </p>
+    </main>
+
+<script>
+    const passwordInput = document.getElementById("id_password1");
+
+    const lengthCheck = document.getElementById("length-check");
+    const uppercaseCheck = document.getElementById("uppercase-check");
+    const lowercaseCheck = document.getElementById("lowercase-check");
+    const numberCheck = document.getElementById("number-check");
+    const specialCheck = document.getElementById("special-check");
+
+    passwordInput.addEventListener("input", function () {
+
+        const password = passwordInput.value;
+
+        if (password.length >= 8) {
+            lengthCheck.innerHTML = "✅ At least 8 characters";
+            lengthCheck.classList.add("valid");
+        } else {
+            lengthCheck.innerHTML = "❌ At least 8 characters";
+            lengthCheck.classList.remove("valid");
+        }
+
+        if (/[A-Z]/.test(password)) {
+            uppercaseCheck.innerHTML = "✅ At least 1 uppercase letter";
+            uppercaseCheck.classList.add("valid");
+        } else {
+            uppercaseCheck.innerHTML = "❌ At least 1 uppercase letter";
+            uppercaseCheck.classList.remove("valid");
+        }
+
+        if (/[a-z]/.test(password)) {
+            lowercaseCheck.innerHTML = "✅ At least 1 lowercase letter";
+            lowercaseCheck.classList.add("valid");
+        } else {
+            lowercaseCheck.innerHTML = "❌ At least 1 lowercase letter";
+            lowercaseCheck.classList.remove("valid");
+        }
+
+        if (/[0-9]/.test(password)) {
+            numberCheck.innerHTML = "✅ At least 1 number";
+            numberCheck.classList.add("valid");
+        } else {
+            numberCheck.innerHTML = "❌ At least 1 number";
+            numberCheck.classList.remove("valid");
+        }
+
+        if (/[!@#$%^&*(),.?":{}|<>]/.test(password)) {
+        specialCheck.innerHTML = "✅ At least 1 special character";
+        specialCheck.classList.add("valid");
+    } else {
+        specialCheck.innerHTML = "❌ At least 1 special character";
+        specialCheck.classList.remove("valid");
+    }
+
+    });
+</script>
+
+</body>
+</html>

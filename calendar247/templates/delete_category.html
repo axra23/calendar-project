@@ -1,0 +1,44 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Delete Category</title>
+    <link rel="stylesheet" href="{% static 'calendar247/css/style.css' %}?v=109">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<div class="delete-page">
+    <div class="delete-card">
+
+        <h1>Delete Category</h1>
+
+        <p class="delete-message">
+            Are you sure you want to delete
+            <strong>"{{ category.name }}"</strong>?
+        </p>
+
+        <p class="delete-warning">
+            Events using this category will no longer have this filter.
+        </p>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="delete-actions">
+                <button type="submit" class="delete-confirm-btn">
+                    Delete
+                </button>
+
+                <a href="{% url 'event_list' %}" class="cancel-btn">
+                    Cancel
+                </a>
+            </div>
+        </form>
+
+    </div>
+</div>
+
+</body>
+</html>
